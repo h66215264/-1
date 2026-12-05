@@ -1,12 +1,11 @@
-# GitHub Actions 编译步骤
+# GitHub 网页上传与编译
 
-1. 打开你的 GitHub 仓库。
-2. 进入 `Add file` -> `Upload files`。
-3. 上传本项目文件，并覆盖仓库中同名的 V2 文件；确保 `.github/workflows/build.yml` 也一并更新。
-4. 点击 `Commit changes`。
-5. 打开仓库顶部的 `Actions`，进入 `Build Windows EXE`。
-6. 等待工作流显示绿色成功标记。
-7. 在本次运行页面底部的 Artifacts 中下载 `Win11TaskbarGlass-V3-Windows-x64`。
-8. 解压 ZIP，运行 `Win11TaskbarGlass.exe`。
+1. 下载并解压 V4 源码 ZIP。
+2. 打开自己的 GitHub 仓库，进入 Add file -> Upload files。
+3. 上传解压后的项目内容，保持 `.github/workflows/build.yml` 路径正确，覆盖旧版同名文件。
+4. 点击 Commit changes。
+5. 打开 Actions，等待 Build Windows EXE 绿色成功。
+6. 进入成功的运行记录，在 Artifacts 下载 `Win11TaskbarGlass-V4-Windows-x64`。
+7. 解压完整 Artifact，双击 `Win11TaskbarGlass.exe`。不要只复制 EXE，必须保留同目录引擎文件和 Assets 文件夹。
 
-本项目使用 .NET 8 自包含发布，目标为 Windows x64，不需要另外安装 .NET Runtime。
+如果引擎未启动，先检查是否安装 Microsoft Visual C++ 2015-2022 Redistributable、Microsoft.VCLibs.140.00 和 Microsoft.UI.Xaml.2.8。

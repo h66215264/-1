@@ -1,6 +1,3 @@
-using System;
-using System.Windows.Forms;
-
 namespace Win11TaskbarGlass;
 
 internal static class Program
