@@ -1,16 +1,16 @@
-# Win11 Taskbar Glass V2
+# Win11 Taskbar Glass V3
 
-Windows 11 taskbar appearance utility built with C# / .NET 8 WinForms.
+Windows 11 taskbar material experiment. Built with C# / .NET 8 WinForms.
 
-## V2 changes
-- Replaced fixed-position controls with DPI-aware table layouts and a resizable window (designed to avoid clipping at 125% scaling).
-- Added visible apply status and error details instead of silently failing.
-- Detects the primary taskbar and secondary taskbars.
-- Reports when the taskbar window or the Windows composition API cannot be reached.
-- Keeps the tray icon, startup option, and restore-default action.
-
-## Important compatibility note
-The taskbar effect is applied through `SetWindowCompositionAttribute` / `WCA_ACCENT_POLICY`, an undocumented Windows interface. Windows updates, editions, policies, and Explorer implementation may change its behavior. A successful API return means Windows accepted the request; it does not guarantee every visual effect is rendered identically on every system.
+## V3 changes
+- Every apply action immediately updates the status area with an attempt number.
+- Writes a diagnostic log to `%LOCALAPPDATA%\Win11TaskbarGlass\diagnostic.log`.
+- Adds a diagnostic window showing OS/process details and detected primary/secondary taskbar windows.
+- Reports each taskbar HWND and the Win32 error code returned by `SetWindowCompositionAttribute`.
+- Clarifies that a successful API return does not guarantee a visible material change; this API is undocumented.
 
 ## Build
-Use the included GitHub Actions workflow to publish a self-contained Windows x64 build. See `BUILD_ON_GITHUB.md`.
+Use the included GitHub Actions workflow. Push to `main`/`master`, or run the workflow manually from Actions. Download the artifact named `Win11TaskbarGlass-V3-Windows-x64`.
+
+## Important
+The accent policy API used here is undocumented and may behave differently across Windows builds. V3 improves observability; it cannot guarantee that Windows 11 IoT Enterprise LTSC accepts or displays every effect.
